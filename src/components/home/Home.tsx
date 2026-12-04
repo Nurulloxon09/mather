@@ -3,11 +3,12 @@
 import { Suspense, use, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { BookOpen, Timer } from "lucide-react";
+import { BookOpen, CalendarDays, Timer } from "lucide-react";
 import { AppHeader, PAGE } from "../AppHeader";
 import { DbNotice } from "../DbNotice";
 import { SessionList } from "../SessionList";
 import { Card3D } from "../ui/animated-3d-card";
+import { DECEMBER, DECEMBER_GRADIENT } from "@/data/december";
 import { buildModule, shuffle } from "@/lib/select";
 import {
   clearActive,
@@ -139,10 +140,12 @@ export function Home({ bank, recent }: { bank: Question[]; recent: Promise<Recen
   // The practice card navigates on click rather than being a <Link>, so warm the route by hand.
   useEffect(() => {
     router.prefetch("/bank");
+    router.prefetch("/december");
   }, [router]);
 
   const examPool = bank.filter((q) => !q.flag && subjectOf(q.domain) === "Math");
   const mathCount = bank.filter((q) => subjectOf(q.domain) === "Math").length;
+  const decemberTotal = DECEMBER.reduce((n, b) => n + b.questions.length, 0);
   const ebrwCount = bank.filter((q) => subjectOf(q.domain) === "Reading and Writing").length;
 
   const parsedMinutes = Number(targetMinutes);
@@ -210,7 +213,7 @@ export function Home({ bank, recent }: { bank: Question[]; recent: Promise<Recen
           </div>
         )}
 
-        <div className="grid gap-x-5 gap-y-6 sm:grid-cols-2">
+        <div className="grid gap-x-5 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
           <div className={ACTION}>
             <Card3D
               title="Start full exam"
@@ -271,12 +274,27 @@ export function Home({ bank, recent }: { bank: Question[]; recent: Promise<Recen
               </label>
             </div>
           </div>
+          <div className={ACTION}>
+            <Card3D
+              title="December"
+              description={`${DECEMBER.map((b) => b.name).join(", ")}. ${decemberTotal ? `${decemberTotal} questions.` : "Nothing here yet."}`}
+              icon={<CalendarDays size={28} strokeWidth={1.75} />}
+              gradient={DECEMBER_GRADIENT}
+              size="sm"
+              variant="premium"
+              cta="Open"
+              onClick={() => router.push("/december")}
+              className={CARD_FOCUS}
+            />
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+              {DECEMBER.map((b) => (
+                <Link key={b.slug} href={`/december/${b.slug}`} className="text-bb-muted hover:text-bb-ink">
+                  {b.name}
+                </Link>
+              ))}
+            </div>
+          </div>
         </div>
-
-        <section>
-          <h2 className="mb-2 font-semibold">December</h2>
-          <p className="border-t border-bb-hair py-4 text-sm text-bb-muted">Nothing here yet.</p>
-        </section>
 
         <Suspense fallback={<div className="h-[220px]" aria-hidden="true" />}>
           <PlanData recent={recent} bank={bank} byId={byId} onStart={startPractice} />
