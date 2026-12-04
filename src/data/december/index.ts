@@ -3,6 +3,7 @@ import { bcRwM1, bcRwM2Easy, bcRwM2Hard } from "./bluecorn-english";
 import { bcP2RwM1, bcP2RwM2Easy, bcP2RwM2Hard } from "./bluecorn-english-p2";
 import { bcP3RwM1, bcP3RwM2Easy, bcP3RwM2Hard } from "./bluecorn-english-p3";
 import { pkBank, pkM1 } from "./pekin-english";
+import { pkMathM2Hard } from "./pekin-math";
 
 /** One module of a test: a set you can start as practice. */
 export type DecemberSet = { slug: string; paper: string; title: string; subject: string; questions: Question[] };
@@ -39,6 +40,7 @@ export const DECEMBER: DecemberBranch[] = [
     gradient: "from-[#ef4444] via-[#dc2626] to-[#7f1d1d]",
     sets: [
       { slug: "m1", paper: "Paper 1", title: "Module 1", subject: "Reading and Writing", questions: pkM1 },
+      { slug: "math-m2-hard", paper: "Paper 2", title: "Module 2 · Hard", subject: "Math", questions: pkMathM2Hard },
       ...[0, 26, 52, 78, 104].map((start, i) => ({
         slug: `bank-${i + 1}`,
         paper: "Question Bank (127)",
