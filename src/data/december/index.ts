@@ -4,6 +4,7 @@ import { bcP2RwM1, bcP2RwM2Easy, bcP2RwM2Hard } from "./bluecorn-english-p2";
 import { bcP3RwM1, bcP3RwM2Easy, bcP3RwM2Hard } from "./bluecorn-english-p3";
 import { pkBank, pkM1 } from "./pekin-english";
 import { pkMathM2Hard } from "./pekin-math";
+import { pkScreening1 } from "./pekin-screening";
 
 /** One module of a test: a set you can start as practice. */
 export type DecemberSet = { slug: string; paper: string; title: string; subject: string; questions: Question[] };
@@ -47,6 +48,13 @@ export const DECEMBER: DecemberBranch[] = [
         title: `Set ${i + 1} · Questions ${start + 1}–${Math.min(start + 26, pkBank.length)}`,
         subject: "Reading and Writing",
         questions: pkBank.slice(start, start + 26),
+      })),
+      ...Array.from({ length: Math.ceil(pkScreening1.length / 25) }, (_, i) => ({
+        slug: `screening-1-${i + 1}`,
+        paper: `Screening Set 1 (${pkScreening1.length})`,
+        title: `Set ${i + 1} · Questions ${i * 25 + 1}–${Math.min(i * 25 + 25, pkScreening1.length)}`,
+        subject: "Reading and Writing",
+        questions: pkScreening1.slice(i * 25, i * 25 + 25),
       })),
     ],
   },
