@@ -1,6 +1,7 @@
 import type { Question } from "@/lib/types";
 import { bcRwM1, bcRwM2Easy, bcRwM2Hard } from "./bluecorn-english";
 import { bcP2RwM1, bcP2RwM2Easy, bcP2RwM2Hard } from "./bluecorn-english-p2";
+import { bcP3RwM1, bcP3RwM2Easy, bcP3RwM2Hard } from "./bluecorn-english-p3";
 
 /** One module of a test: a set you can start as practice. */
 export type DecemberSet = { slug: string; paper: string; title: string; subject: string; questions: Question[] };
@@ -26,6 +27,9 @@ export const DECEMBER: DecemberBranch[] = [
       { slug: "p2-rw-m1", paper: "Paper 2", title: "Module 1", subject: "Reading and Writing", questions: bcP2RwM1 },
       { slug: "p2-rw-m2-easy", paper: "Paper 2", title: "Module 2 · Easy", subject: "Reading and Writing", questions: bcP2RwM2Easy },
       { slug: "p2-rw-m2-hard", paper: "Paper 2", title: "Module 2 · Hard", subject: "Reading and Writing", questions: bcP2RwM2Hard },
+      { slug: "p3-rw-m1", paper: "Paper 3", title: "Module 1", subject: "Reading and Writing", questions: bcP3RwM1 },
+      { slug: "p3-rw-m2-easy", paper: "Paper 3", title: "Module 2 · Easy", subject: "Reading and Writing", questions: bcP3RwM2Easy },
+      { slug: "p3-rw-m2-hard", paper: "Paper 3", title: "Module 2 · Hard", subject: "Reading and Writing", questions: bcP3RwM2Hard },
     ],
   },
   { slug: "pekin", name: "Pekin", gradient: "from-[#ef4444] via-[#dc2626] to-[#7f1d1d]", sets: [] },
