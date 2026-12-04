@@ -273,6 +273,11 @@ export function Home({ bank, recent }: { bank: Question[]; recent: Promise<Recen
           </div>
         </div>
 
+        <section>
+          <h2 className="mb-2 font-semibold">December</h2>
+          <p className="border-t border-bb-hair py-4 text-sm text-bb-muted">Nothing here yet.</p>
+        </section>
+
         <Suspense fallback={<div className="h-[220px]" aria-hidden="true" />}>
           <PlanData recent={recent} bank={bank} byId={byId} onStart={startPractice} />
         </Suspense>
