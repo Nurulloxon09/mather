@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 400" font-family="Arial, Helvetica, sans-serif" font-size="12">
+<rect width="480" height="400" fill="#fff"/>
+<text x="245" y="18" text-anchor="middle" font-size="13">Annual Mean Forest Patch Size for Three Land Use</text>
+<text x="245" y="34" text-anchor="middle" font-size="13">Capability Classes in the Chorotega Region, Costa Rica</text>
+<line x1="80" x2="410" y1="250.0" y2="250.0" stroke="#bbb"/><text x="74" y="254.0" text-anchor="end">0</text>
+<line x1="80" x2="410" y1="217.5" y2="217.5" stroke="#bbb"/><text x="74" y="221.5" text-anchor="end">25</text>
+<line x1="80" x2="410" y1="185.0" y2="185.0" stroke="#bbb"/><text x="74" y="189.0" text-anchor="end">50</text>
+<line x1="80" x2="410" y1="152.5" y2="152.5" stroke="#bbb"/><text x="74" y="156.5" text-anchor="end">75</text>
+<line x1="80" x2="410" y1="120.0" y2="120.0" stroke="#bbb"/><text x="74" y="124.0" text-anchor="end">100</text>
+<line x1="80" x2="410" y1="87.5" y2="87.5" stroke="#bbb"/><text x="74" y="91.5" text-anchor="end">125</text>
+<line x1="80" x2="410" y1="55.0" y2="55.0" stroke="#bbb"/><text x="74" y="59.0" text-anchor="end">150</text>
+<line x1="110" x2="110" y1="55.0" y2="250" stroke="#bbb"/><text x="110" y="266" text-anchor="middle">1960</text>
+<line x1="200" x2="200" y1="55.0" y2="250" stroke="#bbb"/><text x="200" y="266" text-anchor="middle">1979</text>
+<line x1="290" x2="290" y1="55.0" y2="250" stroke="#bbb"/><text x="290" y="266" text-anchor="middle">1986</text>
+<line x1="380" x2="380" y1="55.0" y2="250" stroke="#bbb"/><text x="380" y="266" text-anchor="middle">2000</text>
+<line x1="80" x2="410" y1="250" y2="250" stroke="#000"/><line x1="80" x2="80" y1="55" y2="250" stroke="#000"/>
+<text x="245" y="284" text-anchor="middle">Year</text><text transform="translate(28 152) rotate(-90)" text-anchor="middle">Mean patch size (hectares)</text>
+<polyline points="110,151.2 200,136.9 290,214.9 380,186.3" fill="none" stroke="#000" stroke-width="1.6"/>
+<path d="M110 146.2 L115 155.2 L105 155.2 Z" fill="#000"/>
+<path d="M200 131.9 L205 140.9 L195 140.9 Z" fill="#000"/>
+<path d="M290 209.9 L295 218.9 L285 218.9 Z" fill="#000"/>
+<path d="M380 181.3 L385 190.3 L375 190.3 Z" fill="#000"/>
+<line x1="90" x2="130" y1="310" y2="310" stroke="#000" stroke-width="1.6"/><path d="M110 305 L115 314 L105 314 Z" fill="#000"/><text x="140" y="314">Class VII (very severe limitations on use for crops)</text>
+<polyline points="110,162.9 200,149.9 290,224.0 380,204.5" fill="none" stroke="#000" stroke-width="1.6" stroke-dasharray="6 4"/>
+<rect x="106" y="158.9" width="8" height="8" fill="#aaa" stroke="#000"/>
+<rect x="196" y="145.9" width="8" height="8" fill="#aaa" stroke="#000"/>
+<rect x="286" y="220.0" width="8" height="8" fill="#aaa" stroke="#000"/>
+<rect x="376" y="200.5" width="8" height="8" fill="#aaa" stroke="#000"/>
+<line x1="90" x2="130" y1="336" y2="336" stroke="#000" stroke-width="1.6" stroke-dasharray="6 4"/><rect x="106" y="332" width="8" height="8" fill="#aaa" stroke="#000"/><text x="140" y="340">Class VI (severe limitations on use for crops)</text>
+<polyline points="110,84.9 200,87.5 290,201.9 380,170.7" fill="none" stroke="#000" stroke-width="1.6" stroke-dasharray="2 3"/>
+<circle cx="110" cy="84.9" r="4.5" fill="#fff" stroke="#000"/>
+<circle cx="200" cy="87.5" r="4.5" fill="#fff" stroke="#000"/>
+<circle cx="290" cy="201.9" r="4.5" fill="#fff" stroke="#000"/>
+<circle cx="380" cy="170.7" r="4.5" fill="#fff" stroke="#000"/>
+<line x1="90" x2="130" y1="362" y2="362" stroke="#000" stroke-width="1.6" stroke-dasharray="2 3"/><circle cx="110" cy="362" r="4.5" fill="#fff" stroke="#000"/><text x="140" y="366">Class VIII (cannot be used for commercial crops)</text>
+</svg>
