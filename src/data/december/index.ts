@@ -46,20 +46,20 @@ export const DECEMBER: DecemberBranch[] = [
     sets: [
       ...Array.from({ length: Math.ceil(pkScreening1.length / 25) }, (_, i) => ({
         slug: `screening-1-${i + 1}`,
-        paper: `Pekin 1 · Screening Grammar (${pkScreening1.length})`,
+        paper: "筛选题文法部分1dsatleakspekin",
         title: `Set ${i + 1} · Questions ${i * 25 + 1}–${Math.min(i * 25 + 25, pkScreening1.length)}`,
         subject: "Reading and Writing",
         questions: pkScreening1.slice(i * 25, i * 25 + 25),
       })),
-      { slug: "math-m2-hard", paper: "Pekin 2 · Math Hard", title: "Module 2 · Hard", subject: "Math", questions: pkMathM2Hard },
+      { slug: "math-m2-hard", paper: "Matrh Hard1decdsatleakspekin2", title: "Module 2 · Hard", subject: "Math", questions: pkMathM2Hard },
       ...[0, 26, 52, 78, 104].map((start, i) => ({
         slug: `bank-${i + 1}`,
-        paper: `Pekin 3 (${pkBank.length})`,
+        paper: "SAT dec2dsatleakspekin3",
         title: `Set ${i + 1} · Questions ${start + 1}–${Math.min(start + 26, pkBank.length)}`,
         subject: "Reading and Writing",
         questions: pkBank.slice(start, start + 26),
       })),
-      { slug: "m1", paper: "Section 1 Module 1 · Baseline", title: "Module 1", subject: "Reading and Writing", questions: pkM1 },
+      { slug: "m1", paper: "SAT Reading and Writing Section 1 Module 1 baseline 26 questions", title: "Module 1", subject: "Reading and Writing", questions: pkM1 },
     ],
   },
   {
