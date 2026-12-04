@@ -29,7 +29,7 @@ export function tex(src: string, displayMode = false) {
   });
 }
 
-/** Inline text with `$...$` math, `\$` dollars, `**bold**` and newlines. */
+/** Inline text with `$...$` math, `\$` dollars, `**bold**`, `++underline++` and newlines. */
 export function inlineHtml(src: string) {
   let out = "";
   let i = 0;
@@ -37,6 +37,7 @@ export function inlineHtml(src: string) {
   const flush = () => {
     out += escapeHtml(text)
       .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+      .replace(/\+\+(.+?)\+\+/g, "<u>$1</u>")
       .replace(/\*([^*\n]+?)\*/g, "<em>$1</em>")
       .replace(/\n/g, "<br/>");
     text = "";

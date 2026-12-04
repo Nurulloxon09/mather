@@ -8,7 +8,7 @@ import { AppHeader, PAGE } from "../AppHeader";
 import { DbNotice } from "../DbNotice";
 import { SessionList } from "../SessionList";
 import { Card3D } from "../ui/animated-3d-card";
-import { DECEMBER, DECEMBER_GRADIENT } from "@/data/december";
+import { DECEMBER, DECEMBER_GRADIENT, DECEMBER_QUESTIONS } from "@/data/december";
 import { buildModule, shuffle } from "@/lib/select";
 import {
   clearActive,
@@ -145,7 +145,7 @@ export function Home({ bank, recent }: { bank: Question[]; recent: Promise<Recen
 
   const examPool = bank.filter((q) => !q.flag && subjectOf(q.domain) === "Math");
   const mathCount = bank.filter((q) => subjectOf(q.domain) === "Math").length;
-  const decemberTotal = DECEMBER.reduce((n, b) => n + b.questions.length, 0);
+  const decemberTotal = DECEMBER_QUESTIONS.length;
   const ebrwCount = bank.filter((q) => subjectOf(q.domain) === "Reading and Writing").length;
 
   const parsedMinutes = Number(targetMinutes);

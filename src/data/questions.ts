@@ -1,4 +1,5 @@
 import type { Question } from "@/lib/types";
+import { DECEMBER_QUESTIONS } from "./december";
 import { centralIdeas } from "./ebrw/central-ideas";
 import { inferences } from "./ebrw/inferences";
 import { transitions } from "./ebrw/transitions";
@@ -14,4 +15,5 @@ export const QUESTIONS: Question[] = [
   ...centralIdeas,
   ...inferences,
   ...transitions,
+  ...DECEMBER_QUESTIONS,
 ];

@@ -95,7 +95,7 @@ export const LETTERS: ChoiceLetter[] = ["A", "B", "C", "D"];
  * - `$...$` inline LaTeX, `$$...$$` display LaTeX, `\$` for a literal dollar sign
  * - blank line separates blocks, a single newline is a line break
  * - `![alt](src){w=320}` image block, `| a | b |` table rows (see rich.ts)
- * - `**bold**`
+ * - `**bold**`, `++underline++`
  */
 export type Question = {
   id: string;

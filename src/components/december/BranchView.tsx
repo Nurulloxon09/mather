@@ -1,0 +1,60 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { AppHeader, PAGE } from "../AppHeader";
+import { decemberBranch, questionCount } from "@/data/december";
+import { getActive, newPracticeSession, saveSession, sessionLabel } from "@/lib/session";
+
+export function BranchView({ slug }: { slug: string }) {
+  const router = useRouter();
+  const branch = decemberBranch(slug);
+  if (!branch) return null;
+
+  const start = (title: string, ids: string[]) => {
+    const active = getActive("practice");
+    if (active && !confirm(`"${sessionLabel(active)}" is still in progress. Start a new set instead?`)) return;
+    saveSession(newPracticeSession(title, ids));
+    router.push("/practice");
+  };
+
+  const subjects = [...new Set(branch.sets.map((s) => s.subject))];
+
+  return (
+    <div className="min-h-dvh">
+      <AppHeader />
+      <main className={`${PAGE} space-y-8 py-6 sm:py-10`}>
+        <div>
+          <Link href="/december" className="text-sm text-bb-muted hover:text-bb-ink">
+            ← December
+          </Link>
+          <h1 className="mt-1 text-2xl font-bold">{branch.name}</h1>
+        </div>
+        {!branch.sets.length && <p className="border-t border-bb-hair py-4 text-sm text-bb-muted">Nothing here yet.</p>}
+        {subjects.map((subject) => (
+          <section key={subject}>
+            <h2 className="mb-2 font-semibold">{subject}</h2>
+            <ul className="divide-y divide-bb-hair border-y border-bb-hair">
+              {branch.sets
+                .filter((s) => s.subject === subject)
+                .map((s) => (
+                  <li key={s.slug} className="flex items-center gap-4 py-3">
+                    <span className="flex-1">
+                      <span className="font-medium">{s.title}</span>
+                      <span className="text-sm text-bb-muted"> · {questionCount(s.questions.length)}</span>
+                    </span>
+                    <button
+                      onClick={() => start(`${branch.name} · ${s.title}`, s.questions.map((q) => q.id))}
+                      className="rounded-full bg-bb-blue px-4 py-1.5 text-sm font-semibold text-white hover:opacity-90"
+                    >
+                      Start
+                    </button>
+                  </li>
+                ))}
+            </ul>
+          </section>
+        ))}
+      </main>
+    </div>
+  );
+}

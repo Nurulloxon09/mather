@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 330" font-family="Arial, Helvetica, sans-serif" font-size="12">
+  <rect width="460" height="330" fill="#fff"/>
+  <text x="230" y="18" text-anchor="middle" font-size="13">Percentages of Form 4720s Filed and Total Penalties</text>
+  <text x="230" y="34" text-anchor="middle" font-size="13">Assessed on Private Foundations, by Taxable Activity, 2005</text>
+  <g stroke="#bbb">
+    <line x1="60" x2="400" y1="250" y2="250" stroke="#000"/>
+    <line x1="60" x2="400" y1="228" y2="228"/><line x1="60" x2="400" y1="206" y2="206"/>
+    <line x1="60" x2="400" y1="184" y2="184"/><line x1="60" x2="400" y1="162" y2="162"/>
+    <line x1="60" x2="400" y1="140" y2="140"/><line x1="60" x2="400" y1="118" y2="118"/>
+    <line x1="60" x2="400" y1="96" y2="96"/><line x1="60" x2="400" y1="74" y2="74"/>
+    <line x1="60" x2="400" y1="52" y2="52"/>
+    <line x1="60" x2="60" y1="52" y2="250" stroke="#000"/>
+  </g>
+  <g text-anchor="end">
+    <text x="54" y="254">0</text><text x="54" y="232">10</text><text x="54" y="210">20</text><text x="54" y="188">30</text>
+    <text x="54" y="166">40</text><text x="54" y="144">50</text><text x="54" y="122">60</text><text x="54" y="100">70</text>
+    <text x="54" y="78">80</text><text x="54" y="56">90</text>
+  </g>
+  <text transform="translate(20 151) rotate(-90)" text-anchor="middle">Percentage</text>
+  <!-- percentage of forms: 9, 3, 88 -->
+  <rect x="95" y="230.2" width="34" height="19.8" fill="#666" stroke="#000"/>
+  <rect x="129" y="243.4" width="34" height="6.6" fill="#ccc" stroke="#000"/>
+  <rect x="163" y="56.4" width="34" height="193.6" fill="#000"/>
+  <!-- percentage of penalties: 40, 4, 55 -->
+  <rect x="263" y="162" width="34" height="88" fill="#666" stroke="#000"/>
+  <rect x="297" y="241.2" width="34" height="8.8" fill="#ccc" stroke="#000"/>
+  <rect x="331" y="129" width="34" height="121" fill="#000"/>
+  <text x="146" y="268" text-anchor="middle">percentage of forms</text>
+  <text x="314" y="268" text-anchor="middle">percentage of penalties</text>
+  <g transform="translate(120 288)">
+    <rect width="10" height="10" fill="#666" stroke="#000"/><text x="15" y="9">self-dealing</text>
+    <rect x="95" width="10" height="10" fill="#ccc" stroke="#000"/><text x="110" y="9">taxable expenditures</text>
+    <rect x="0" y="18" width="10" height="10" fill="#000"/><text x="15" y="27">undistributed income</text>
+  </g>
+</svg>

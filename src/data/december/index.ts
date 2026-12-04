@@ -1,0 +1,46 @@
+import type { Question } from "@/lib/types";
+import { bcRwM1, bcRwM2Easy, bcRwM2Hard } from "./bluecorn-english";
+
+/** One module of a test: a set you can start as practice. */
+export type DecemberSet = { slug: string; title: string; subject: string; questions: Question[] };
+
+export type DecemberBranch = {
+  slug: string;
+  name: string;
+  /** Card colours, so each branch is easy to tell apart. */
+  gradient: string;
+  sets: DecemberSet[];
+};
+
+/** December tests, one branch per source. Questions are added as the files come in. */
+export const DECEMBER: DecemberBranch[] = [
+  {
+    slug: "bluecorn",
+    name: "Bluecorn",
+    gradient: "from-[#3b82f6] via-[#2563eb] to-[#1e3a8a]",
+    sets: [
+      { slug: "rw-m1", title: "Module 1", subject: "Reading and Writing", questions: bcRwM1 },
+      { slug: "rw-m2-easy", title: "Module 2 · Easy", subject: "Reading and Writing", questions: bcRwM2Easy },
+      { slug: "rw-m2-hard", title: "Module 2 · Hard", subject: "Reading and Writing", questions: bcRwM2Hard },
+    ],
+  },
+  { slug: "pekin", name: "Pekin", gradient: "from-[#ef4444] via-[#dc2626] to-[#7f1d1d]", sets: [] },
+  { slug: "albert", name: "Albert", gradient: "from-[#10b981] via-[#059669] to-[#064e3b]", sets: [] },
+];
+
+export const DECEMBER_GRADIENT = "from-[#0ea5e9] via-[#0369a1] to-[#0c4a6e]";
+
+/** Every December question, so practice sessions can find them in the bank. */
+export const DECEMBER_QUESTIONS: Question[] = DECEMBER.flatMap((b) => b.sets.flatMap((s) => s.questions));
+
+export function decemberBranch(slug: string) {
+  return DECEMBER.find((b) => b.slug === slug);
+}
+
+export function branchCount(b: DecemberBranch) {
+  return b.sets.reduce((n, s) => n + s.questions.length, 0);
+}
+
+export function questionCount(n: number) {
+  return n === 0 ? "Nothing here yet" : `${n} question${n === 1 ? "" : "s"}`;
+}
