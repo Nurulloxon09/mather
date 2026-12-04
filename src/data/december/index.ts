@@ -2,7 +2,7 @@ import type { Question } from "@/lib/types";
 import { bcRwM1, bcRwM2Easy, bcRwM2Hard } from "./bluecorn-english";
 
 /** One module of a test: a set you can start as practice. */
-export type DecemberSet = { slug: string; title: string; subject: string; questions: Question[] };
+export type DecemberSet = { slug: string; paper: string; title: string; subject: string; questions: Question[] };
 
 export type DecemberBranch = {
   slug: string;
@@ -19,9 +19,9 @@ export const DECEMBER: DecemberBranch[] = [
     name: "Bluecorn",
     gradient: "from-[#3b82f6] via-[#2563eb] to-[#1e3a8a]",
     sets: [
-      { slug: "rw-m1", title: "Module 1", subject: "Reading and Writing", questions: bcRwM1 },
-      { slug: "rw-m2-easy", title: "Module 2 · Easy", subject: "Reading and Writing", questions: bcRwM2Easy },
-      { slug: "rw-m2-hard", title: "Module 2 · Hard", subject: "Reading and Writing", questions: bcRwM2Hard },
+      { slug: "p1-rw-m1", paper: "Paper 1", title: "Module 1", subject: "Reading and Writing", questions: bcRwM1 },
+      { slug: "p1-rw-m2-easy", paper: "Paper 1", title: "Module 2 · Easy", subject: "Reading and Writing", questions: bcRwM2Easy },
+      { slug: "p1-rw-m2-hard", paper: "Paper 1", title: "Module 2 · Hard", subject: "Reading and Writing", questions: bcRwM2Hard },
     ],
   },
   { slug: "pekin", name: "Pekin", gradient: "from-[#ef4444] via-[#dc2626] to-[#7f1d1d]", sets: [] },
@@ -39,6 +39,10 @@ export function decemberBranch(slug: string) {
 
 export function branchCount(b: DecemberBranch) {
   return b.sets.reduce((n, s) => n + s.questions.length, 0);
+}
+
+export function papersOf(b: DecemberBranch) {
+  return [...new Set(b.sets.map((s) => s.paper))];
 }
 
 export function questionCount(n: number) {

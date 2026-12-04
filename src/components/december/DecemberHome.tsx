@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { FolderOpen } from "lucide-react";
 import { AppHeader, PAGE } from "../AppHeader";
 import { Card3D } from "../ui/animated-3d-card";
-import { DECEMBER, branchCount, questionCount } from "@/data/december";
+import { DECEMBER, branchCount, papersOf, questionCount } from "@/data/december";
 
 const CARD_FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bb-blue";
 
@@ -20,7 +20,7 @@ export function DecemberHome() {
             <div key={b.slug} className="[perspective:1200px]">
               <Card3D
                 title={b.name}
-                description={questionCount(branchCount(b))}
+                description={[papersOf(b).join(", "), questionCount(branchCount(b))].filter(Boolean).join(" · ")}
                 icon={<FolderOpen size={28} strokeWidth={1.75} />}
                 gradient={b.gradient}
                 size="sm"

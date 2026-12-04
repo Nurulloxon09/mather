@@ -1,10 +1,10 @@
 import type { Question } from "@/lib/types";
 
 /** December · Bluecorn practice test, Section 1 (Reading and Writing). */
-const SOURCE = "December · Bluecorn";
+const SOURCE = "December · Bluecorn Paper 1";
 
 function q(prefix: string, difficulty: Question["difficulty"], n: number, domain: Question["domain"], skill: string, answer: Question["answer"], stem: string, choices: string[]): Question {
-  return { id: `dec-bc-${prefix}-${n}`, source: SOURCE, sourceNumber: n, domain, skill, difficulty, type: "mcq", stem, choices, answer, explanation: `Correct answer: ${answer}.` };
+  return { id: `dec-bc-p1-${prefix}-${n}`, source: SOURCE, sourceNumber: n, domain, skill, difficulty, type: "mcq", stem, choices, answer, explanation: `Correct answer: ${answer}.` };
 }
 
 export const bcRwM1: Question[] = [

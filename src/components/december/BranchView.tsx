@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AppHeader, PAGE } from "../AppHeader";
-import { decemberBranch, questionCount } from "@/data/december";
+import { decemberBranch, papersOf, questionCount } from "@/data/december";
 import { getActive, newPracticeSession, saveSession, sessionLabel } from "@/lib/session";
 
 export function BranchView({ slug }: { slug: string }) {
@@ -18,7 +18,7 @@ export function BranchView({ slug }: { slug: string }) {
     router.push("/practice");
   };
 
-  const subjects = [...new Set(branch.sets.map((s) => s.subject))];
+  const papers = papersOf(branch);
 
   return (
     <div className="min-h-dvh">
@@ -31,27 +31,32 @@ export function BranchView({ slug }: { slug: string }) {
           <h1 className="mt-1 text-2xl font-bold">{branch.name}</h1>
         </div>
         {!branch.sets.length && <p className="border-t border-bb-hair py-4 text-sm text-bb-muted">Nothing here yet.</p>}
-        {subjects.map((subject) => (
-          <section key={subject}>
-            <h2 className="mb-2 font-semibold">{subject}</h2>
-            <ul className="divide-y divide-bb-hair border-y border-bb-hair">
-              {branch.sets
-                .filter((s) => s.subject === subject)
-                .map((s) => (
-                  <li key={s.slug} className="flex items-center gap-4 py-3">
-                    <span className="flex-1">
-                      <span className="font-medium">{s.title}</span>
-                      <span className="text-sm text-bb-muted"> · {questionCount(s.questions.length)}</span>
-                    </span>
-                    <button
-                      onClick={() => start(`${branch.name} · ${s.title}`, s.questions.map((q) => q.id))}
-                      className="rounded-full bg-bb-blue px-4 py-1.5 text-sm font-semibold text-white hover:opacity-90"
-                    >
-                      Start
-                    </button>
-                  </li>
-                ))}
-            </ul>
+        {papers.map((paper) => (
+          <section key={paper} className="space-y-4">
+            <h2 className="text-xl font-bold">{paper}</h2>
+            {[...new Set(branch.sets.filter((s) => s.paper === paper).map((s) => s.subject))].map((subject) => (
+              <div key={subject}>
+                <h3 className="mb-2 font-semibold text-bb-muted">{subject}</h3>
+                <ul className="divide-y divide-bb-hair border-y border-bb-hair">
+                  {branch.sets
+                    .filter((s) => s.paper === paper && s.subject === subject)
+                    .map((s) => (
+                      <li key={s.slug} className="flex items-center gap-4 py-3">
+                        <span className="flex-1">
+                          <span className="font-medium">{s.title}</span>
+                          <span className="text-sm text-bb-muted"> · {questionCount(s.questions.length)}</span>
+                        </span>
+                        <button
+                          onClick={() => start(`${branch.name} ${paper} · ${s.title}`, s.questions.map((q) => q.id))}
+                          className="rounded-full bg-bb-blue px-4 py-1.5 text-sm font-semibold text-white hover:opacity-90"
+                        >
+                          Start
+                        </button>
+                      </li>
+                    ))}
+                </ul>
+              </div>
+            ))}
           </section>
         ))}
       </main>
