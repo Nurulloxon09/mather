@@ -7,6 +7,8 @@ import { pkMathM2Hard } from "./pekin-math";
 import { pkScreening1 } from "./pekin-screening";
 import { alP1RwM1, alP1RwM2Easy, alP1RwM2Hard } from "./albert-english-p1";
 import { alP2RwM1, alP2RwM2Easy, alP2RwM2Hard } from "./albert-english-p2";
+import { alP1MathM1, alP1MathM2Easy, alP1MathM2Hard } from "./albert-math-p1";
+import { alP2MathM1, alP2MathM2Easy, alP2MathM2Hard } from "./albert-math-p2";
 
 /** One module of a test: a set you can start as practice. */
 export type DecemberSet = { slug: string; paper: string; title: string; subject: string; questions: Question[] };
@@ -68,9 +70,15 @@ export const DECEMBER: DecemberBranch[] = [
       { slug: "p1-rw-m1", paper: "Paper 1", title: "Module 1", subject: "Reading and Writing", questions: alP1RwM1 },
       { slug: "p1-rw-m2-easy", paper: "Paper 1", title: "Module 2 · Easy", subject: "Reading and Writing", questions: alP1RwM2Easy },
       { slug: "p1-rw-m2-hard", paper: "Paper 1", title: "Module 2 · Hard", subject: "Reading and Writing", questions: alP1RwM2Hard },
+      { slug: "p1-math-m1", paper: "Paper 1", title: "Module 1", subject: "Math", questions: alP1MathM1 },
+      { slug: "p1-math-m2-easy", paper: "Paper 1", title: "Module 2 · Easy", subject: "Math", questions: alP1MathM2Easy },
+      { slug: "p1-math-m2-hard", paper: "Paper 1", title: "Module 2 · Hard", subject: "Math", questions: alP1MathM2Hard },
       { slug: "p2-rw-m1", paper: "Paper 2", title: "Module 1", subject: "Reading and Writing", questions: alP2RwM1 },
       { slug: "p2-rw-m2-easy", paper: "Paper 2", title: "Module 2 · Easy", subject: "Reading and Writing", questions: alP2RwM2Easy },
       { slug: "p2-rw-m2-hard", paper: "Paper 2", title: "Module 2 · Hard", subject: "Reading and Writing", questions: alP2RwM2Hard },
+      { slug: "p2-math-m1", paper: "Paper 2", title: "Module 1", subject: "Math", questions: alP2MathM1 },
+      { slug: "p2-math-m2-easy", paper: "Paper 2", title: "Module 2 · Easy", subject: "Math", questions: alP2MathM2Easy },
+      { slug: "p2-math-m2-hard", paper: "Paper 2", title: "Module 2 · Hard", subject: "Math", questions: alP2MathM2Hard },
     ],
   },
 ];
