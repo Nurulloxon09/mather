@@ -46,7 +46,7 @@ export const DECEMBER: DecemberBranch[] = [
     sets: [
       ...Array.from({ length: Math.ceil(pkScreening1.length / 25) }, (_, i) => ({
         slug: `screening-1-${i + 1}`,
-        paper: `Pekin 1 (${pkScreening1.length})`,
+        paper: `Pekin 1 · Screening Grammar (${pkScreening1.length})`,
         title: `Set ${i + 1} · Questions ${i * 25 + 1}–${Math.min(i * 25 + 25, pkScreening1.length)}`,
         subject: "Reading and Writing",
         questions: pkScreening1.slice(i * 25, i * 25 + 25),
