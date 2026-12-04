@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AppHeader, PAGE } from "../AppHeader";
 import { decemberBranch, papersOf, questionCount } from "@/data/december";
-import { getActive, newPracticeSession, saveSession, sessionLabel } from "@/lib/session";
+import { getActive, newPracticeSession, saveSession } from "@/lib/session";
 
 export function BranchView({ slug }: { slug: string }) {
   const router = useRouter();
@@ -12,9 +12,9 @@ export function BranchView({ slug }: { slug: string }) {
   if (!branch) return null;
 
   const start = (title: string, ids: string[]) => {
+    // Same set already in progress: pick up where you left off instead of asking.
     const active = getActive("practice");
-    if (active && !confirm(`"${sessionLabel(active)}" is still in progress. Start a new set instead?`)) return;
-    saveSession(newPracticeSession(title, ids));
+    if (active?.mode !== "practice" || active.title !== title) saveSession(newPracticeSession(title, ids));
     router.push("/practice");
   };
 
