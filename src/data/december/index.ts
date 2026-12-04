@@ -44,22 +44,22 @@ export const DECEMBER: DecemberBranch[] = [
     name: "Pekin",
     gradient: "from-[#ef4444] via-[#dc2626] to-[#7f1d1d]",
     sets: [
-      { slug: "m1", paper: "Paper 1", title: "Module 1", subject: "Reading and Writing", questions: pkM1 },
-      { slug: "math-m2-hard", paper: "Paper 2", title: "Module 2 · Hard", subject: "Math", questions: pkMathM2Hard },
-      ...[0, 26, 52, 78, 104].map((start, i) => ({
-        slug: `bank-${i + 1}`,
-        paper: "Question Bank (127)",
-        title: `Set ${i + 1} · Questions ${start + 1}–${Math.min(start + 26, pkBank.length)}`,
-        subject: "Reading and Writing",
-        questions: pkBank.slice(start, start + 26),
-      })),
       ...Array.from({ length: Math.ceil(pkScreening1.length / 25) }, (_, i) => ({
         slug: `screening-1-${i + 1}`,
-        paper: `Screening Set 1 (${pkScreening1.length})`,
+        paper: `Pekin 1 (${pkScreening1.length})`,
         title: `Set ${i + 1} · Questions ${i * 25 + 1}–${Math.min(i * 25 + 25, pkScreening1.length)}`,
         subject: "Reading and Writing",
         questions: pkScreening1.slice(i * 25, i * 25 + 25),
       })),
+      { slug: "math-m2-hard", paper: "Pekin 2 · Math Hard", title: "Module 2 · Hard", subject: "Math", questions: pkMathM2Hard },
+      ...[0, 26, 52, 78, 104].map((start, i) => ({
+        slug: `bank-${i + 1}`,
+        paper: `Pekin 3 (${pkBank.length})`,
+        title: `Set ${i + 1} · Questions ${start + 1}–${Math.min(start + 26, pkBank.length)}`,
+        subject: "Reading and Writing",
+        questions: pkBank.slice(start, start + 26),
+      })),
+      { slug: "m1", paper: "Section 1 Module 1 · Baseline", title: "Module 1", subject: "Reading and Writing", questions: pkM1 },
     ],
   },
   {
