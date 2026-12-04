@@ -2,6 +2,7 @@ import type { Question } from "@/lib/types";
 import { bcRwM1, bcRwM2Easy, bcRwM2Hard } from "./bluecorn-english";
 import { bcP2RwM1, bcP2RwM2Easy, bcP2RwM2Hard } from "./bluecorn-english-p2";
 import { bcP3RwM1, bcP3RwM2Easy, bcP3RwM2Hard } from "./bluecorn-english-p3";
+import { pkBank, pkM1 } from "./pekin-english";
 
 /** One module of a test: a set you can start as practice. */
 export type DecemberSet = { slug: string; paper: string; title: string; subject: string; questions: Question[] };
@@ -32,7 +33,21 @@ export const DECEMBER: DecemberBranch[] = [
       { slug: "p3-rw-m2-hard", paper: "Paper 3", title: "Module 2 · Hard", subject: "Reading and Writing", questions: bcP3RwM2Hard },
     ],
   },
-  { slug: "pekin", name: "Pekin", gradient: "from-[#ef4444] via-[#dc2626] to-[#7f1d1d]", sets: [] },
+  {
+    slug: "pekin",
+    name: "Pekin",
+    gradient: "from-[#ef4444] via-[#dc2626] to-[#7f1d1d]",
+    sets: [
+      { slug: "m1", paper: "Paper 1", title: "Module 1", subject: "Reading and Writing", questions: pkM1 },
+      ...[0, 26, 52, 78, 104].map((start, i) => ({
+        slug: `bank-${i + 1}`,
+        paper: "Question Bank (127)",
+        title: `Set ${i + 1} · Questions ${start + 1}–${Math.min(start + 26, pkBank.length)}`,
+        subject: "Reading and Writing",
+        questions: pkBank.slice(start, start + 26),
+      })),
+    ],
+  },
   { slug: "albert", name: "Albert", gradient: "from-[#10b981] via-[#059669] to-[#064e3b]", sets: [] },
 ];
 
