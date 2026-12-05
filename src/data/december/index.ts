@@ -2,6 +2,9 @@ import type { Question } from "@/lib/types";
 import { bcRwM1, bcRwM2Easy, bcRwM2Hard } from "./bluecorn-english";
 import { bcP2RwM1, bcP2RwM2Easy, bcP2RwM2Hard } from "./bluecorn-english-p2";
 import { bcP3RwM1, bcP3RwM2Easy, bcP3RwM2Hard } from "./bluecorn-english-p3";
+import { bcP4RwM1, bcP4RwM2Easy, bcP4RwM2Hard } from "./bluecorn-english-p4";
+import { bcP5RwM1, bcP5RwM2Easy, bcP5RwM2Hard } from "./bluecorn-english-p5";
+import { bcP6RwM1, bcP6RwM2Easy, bcP6RwM2Hard } from "./bluecorn-english-p6";
 import { pkBank, pkM1 } from "./pekin-english";
 import { pkMathM2Hard } from "./pekin-math";
 import { pkScreening1 } from "./pekin-screening";
@@ -37,6 +40,15 @@ export const DECEMBER: DecemberBranch[] = [
       { slug: "p3-rw-m1", paper: "Paper 3", title: "Module 1", subject: "Reading and Writing", questions: bcP3RwM1 },
       { slug: "p3-rw-m2-easy", paper: "Paper 3", title: "Module 2 · Easy", subject: "Reading and Writing", questions: bcP3RwM2Easy },
       { slug: "p3-rw-m2-hard", paper: "Paper 3", title: "Module 2 · Hard", subject: "Reading and Writing", questions: bcP3RwM2Hard },
+      { slug: "p4-rw-m1", paper: "Paper 4", title: "Module 1", subject: "Reading and Writing", questions: bcP4RwM1 },
+      { slug: "p4-rw-m2-easy", paper: "Paper 4", title: "Module 2 · Easy", subject: "Reading and Writing", questions: bcP4RwM2Easy },
+      { slug: "p4-rw-m2-hard", paper: "Paper 4", title: "Module 2 · Hard", subject: "Reading and Writing", questions: bcP4RwM2Hard },
+      { slug: "p5-rw-m1", paper: "Paper 5", title: "Module 1", subject: "Reading and Writing", questions: bcP5RwM1 },
+      { slug: "p5-rw-m2-easy", paper: "Paper 5", title: "Module 2 · Easy", subject: "Reading and Writing", questions: bcP5RwM2Easy },
+      { slug: "p5-rw-m2-hard", paper: "Paper 5", title: "Module 2 · Hard", subject: "Reading and Writing", questions: bcP5RwM2Hard },
+      { slug: "p6-rw-m1", paper: "Paper 6", title: "Module 1", subject: "Reading and Writing", questions: bcP6RwM1 },
+      { slug: "p6-rw-m2-easy", paper: "Paper 6", title: "Module 2 · Easy", subject: "Reading and Writing", questions: bcP6RwM2Easy },
+      { slug: "p6-rw-m2-hard", paper: "Paper 6", title: "Module 2 · Hard", subject: "Reading and Writing", questions: bcP6RwM2Hard },
     ],
   },
   {
